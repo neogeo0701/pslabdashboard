@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS:LAB 전략 인텔리전스 리포트 2026 | Founder-Market Fit & Hyper-Local GTM</title>
+  <meta name="description" content="PSLAB 1인 AI 레버리지 하이퍼 로컬 입시 컨설팅의 파운더 마켓 핏, GTM 전략, 오퍼레이션 효율성, 리스크 대응 전략 분석 리포트">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#1e40af',
+        primaryTextColor: '#e2e8f0',
+        primaryBorderColor: '#3b82f6',
+        lineColor: '#64748b',
+        secondaryColor: '#7c3aed',
+        tertiaryColor: '#1e293b',
+        background: '#0f172a',
+        mainBkg: '#1e293b',
+        nodeBorder: '#3b82f6',
+        clusterBkg: '#1e293b',
+        titleColor: '#e2e8f0',
+        edgeLabelBackground: '#0f172a',
+        fontFamily: 'Noto Sans KR',
+      },
+      gantt: {
+        barHeight: 32,
+        barGap: 6,
+        topPadding: 60,
+        leftPadding: 240,
+        gridLineStartPadding: 35,
+        fontSize: 13,
+        fontFamily: 'Noto Sans KR',
+        numberSectionStyles: 4,
+        axisFormat: '%m월',
+        todayMarker: 'off',
+      }
+    });
+  </script>
+
+  <style>
+    /* ─── Design Tokens ─── */
+    :root {
+      --c-bg:        #080c18;
+      --c-surface-1: #0f172a;
+      --c-surface-2: #1e293b;
+      --c-surface-3: #263349;
+      --c-border:    #1e3a5f;
+      --c-text:      #e2e8f0;
+      --c-muted:     #94a3b8;
+      --c-accent:    #3b82f6;
+      --c-accent-2:  #7c3aed;
+      --c-accent-3:  #10b981;
+      --c-accent-4:  #f59e0b;
+      --c-danger:    #ef4444;
+      --c-warning:   #f59e0b;
+      --c-success:   #10b981;
+      --radius-sm:   8px;
+      --radius-md:   14px;
+      --radius-lg:   20px;
+      --shadow-glow: 0 0 30px rgba(59,130,246,0.15);
+      --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, sans-serif;
+      background: var(--c-bg);
+      color: var(--c-text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ─── Noise Texture Overlay ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+    }
+
+    /* ─── Scroll Progress Bar ─── */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--c-accent), var(--c-accent-2));
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* ─── Navigation ─── */
+    nav {
+      position: fixed;
+      top: 3px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(8,12,24,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(59,130,246,0.15);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--c-accent);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--c-muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--c-accent); }
+
+    /* ─── Layout ─── */
+    .report-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    /* ─── Hero Header ─── */
+    .hero {
+      padding: 120px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(59,130,246,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 36px;
+      height: 1px;
+      background: var(--c-accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(135deg, #e2e8f0 0%, #7c3aed 50%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .badge {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border: 1px solid;
+    }
+
+    .badge-blue   { background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.3); color: #60a5fa; }
+    .badge-purple { background: rgba(124,58,237,0.1); border-color: rgba(124,58,237,0.3); color: #a78bfa; }
+    .badge-green  { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); color: #34d399; }
+    .badge-amber  { background: rgba(245,158,11,0.1);  border-color: rgba(245,158,11,0.3);  color: #fbbf24; }
+    .badge-red    { background: rgba(239,68,68,0.1);   border-color: rgba(239,68,68,0.3);   color: #f87171; }
+
+    /* ─── Section ─── */
+    section {
+      margin-bottom: 5rem;
+      scroll-margin-top: 80px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--c-border);
+    }
+
+    .section-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--c-accent);
+      margin-top: 0.3rem;
+      flex-shrink: 0;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid var(--c-accent);
+      border-radius: 4px;
+    }
+
+    .section-header h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--c-text);
+      line-height: 1.3;
+    }
+
+    .section-header .desc {
+      font-size: 0.9rem;
+      color: var(--c-muted);
+      margin-top: 0.4rem;
+    }
+
+    /* ─── Cards ─── */
+    .card {
+      background: var(--c-surface-1);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--c-accent), var(--c-accent-2));
+    }
+
+    /* ─── Two Column Grid ─── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* ─── Section 1: Founder-Market Fit ─── */
+    .radar-section {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .radar-canvas-wrap {
+      background: var(--c-surface-1);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+
+    .radar-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--c-muted);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── Table ─── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .data-table th {
+      background: rgba(59,130,246,0.06);
+      color: var(--c-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--c-border);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(30,58,95,0.5);
+      vertical-align: top;
+      color: var(--c-text);
+      line-height: 1.5;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .data-table tr:hover td {
+      background: rgba(59,130,246,0.04);
+    }
+
+    .score-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .score-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--c-surface-3);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .score-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .score-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--c-muted);
+      width: 28px;
+      text-align: right;
+    }
+
+    /* Highlighted row */
+    .row-pslab td {
+      background: rgba(59,130,246,0.05);
+      position: relative;
+    }
+
+    .row-pslab td:first-child::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--c-accent);
+    }
+
+    /* ─── Axis Tags ─── */
+    .axis-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ─── Section 2: GTM Roadmap ─── */
+    .mermaid-wrap {
+      background: var(--c-surface-1);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      overflow-x: auto;
+    }
+
+    .mermaid-wrap .mermaid {
+      min-width: 700px;
+    }
+
+    .phase-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .phase-card {
+      background: var(--c-surface-2);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      position: relative;
+    }
+
+    .phase-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      color: var(--c-muted);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+
+    .phase-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--c-text);
+    }
+
+    .phase-items {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--c-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .phase-items li::before {
+      content: '→ ';
+      opacity: 0.5;
+    }
+
+    .phase-badge {
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+    }
+
+    /* ─── Section 3: Ops Efficiency ─── */
+    .ops-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .ops-column {
+      background: var(--c-surface-1);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+    }
+
+    .ops-column-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--c-border);
+    }
+
+    .ops-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .ops-column-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .ops-column-sub {
+      font-size: 0.75rem;
+      color: var(--c-muted);
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(30,58,95,0.4);
+    }
+
+    .metric-row:last-child { border-bottom: none; }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--c-muted);
+    }
+
+    .metric-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .metric-value.bad  { color: #f87171; }
+    .metric-value.good { color: #34d399; }
+    .metric-value.muted { color: var(--c-muted); }
+
+    /* Bar chart section */
+    .bar-chart-section {
+      background: var(--c-surface-1);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+    }
+
+    /* ─── Section 4: Risk Matrix ─── */
+    .risk-matrix-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* 2D Risk Plot */
+    .risk-plot {
+      background: var(--c-surface-1);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+    }
+
+    .risk-plot-canvas-wrap {
+      position: relative;
+    }
+
+    /* Risk Cards */
+    .risk-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .risk-card {
+      background: var(--c-surface-1);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .risk-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .risk-card-stripe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 4px;
+    }
+
+    .risk-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .risk-label {
+      font-size: 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--c-muted);
+    }
+
+    .risk-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--c-text);
+    }
+
+    .risk-desc {
+      font-size: 0.82rem;
+      color: var(--c-muted);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .risk-defense {
+      background: rgba(16,185,129,0.06);
+      border: 1px solid rgba(16,185,129,0.15);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+    }
+
+    .risk-defense-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--c-success);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .risk-defense-text {
+      font-size: 0.82rem;
+      color: var(--c-muted);
+      line-height: 1.55;
+    }
+
+    .severity-pill {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ─── Stats Banner ─── */
+    .stats-banner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 2.5rem 0;
+    }
+
+    .stat-box {
+      background: var(--c-surface-1);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--c-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* ─── Divider ─── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--c-border);
+      margin: 2rem 0;
+    }
+
+    /* ─── Highlight Text ─── */
+    strong.em { color: var(--c-accent); }
+    strong.em-green { color: var(--c-success); }
+    strong.em-amber { color: var(--c-warning); }
+    strong.em-red   { color: var(--c-danger); }
+    strong.em-purple { color: #a78bfa; }
+
+    /* ─── Insight Box ─── */
+    .insight {
+      background: rgba(59,130,246,0.06);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--c-muted);
+      margin: 1.5rem 0;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .insight-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.05rem; }
+
+    /* ─── Footer ─── */
+    footer {
+      border-top: 1px solid var(--c-border);
+      padding: 2rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--c-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 1024px) {
+      .radar-section   { grid-template-columns: 1fr; }
+      .phase-cards     { grid-template-columns: repeat(2, 1fr); }
+      .risk-matrix-wrap{ grid-template-columns: 1fr; }
+      .stats-banner    { grid-template-columns: repeat(2, 1fr); }
+      .ops-grid        { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .report-wrap { padding: 0 1rem 4rem; }
+      .phase-cards  { grid-template-columns: 1fr; }
+      .grid-2       { grid-template-columns: 1fr; }
+      .grid-3       { grid-template-columns: 1fr; }
+      nav           { display: none; }
+    }
+
+    /* ─── Animation ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in { animation: fadeUp 0.6s ease both; }
+
+    /* ─── Print ─── */
+    @media print {
+      nav, #progress-bar { display: none; }
+      body { background: white; color: black; }
+      .card, .ops-column, .risk-card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="progress-bar"></div>
+
+  <nav>
+    <div class="nav-logo">PS:LAB&nbsp;STRATEGY</div>
+    <ul class="nav-links">
+      <li><a href="#founder-fit">01 — 파운더핏</a></li>
+      <li><a href="#gtm">02 — GTM 로드맵</a></li>
+      <li><a href="#ops">03 — 운영 효율성</a></li>
+      <li><a href="#risk">04 — 리스크 매트릭스</a></li>
+    </ul>
+  </nav>
+
+  <div class="report-wrap">
+
+    <!-- ────────────── HERO ────────────── -->
+    <header class="hero fade-in">
+      <p class="hero-eyebrow">STRATEGY INTELLIGENCE REPORT · 2026</p>
+      <h1>PS:LAB<br>경쟁 우위 &amp; 스케일업 전략</h1>
+      <p style="color:var(--c-muted); font-size:0.95rem; max-width:640px; margin-top:0.5rem;">
+        딥 리서치 기반 하이퍼 로컬 입시 컨설팅의 파운더-마켓 핏, GTM 로드맵, 오퍼레이션 효율성, 3대 데스밸리 방어 전략 분석
+      </p>
+      <div class="hero-meta">
+        <span class="badge badge-blue">ISTJ 솔로 파운더</span>
+        <span class="badge badge-purple">AI-Native 오퍼레이션</span>
+        <span class="badge badge-green">송파구 하이퍼 로컬</span>
+        <span class="badge badge-amber">서울대 / 고대 네트워크</span>
+        <span class="badge badge-red">3 Death Valleys 식별</span>
+      </div>
+    </header>
+
+    <!-- ────────────── STATS ────────────── -->
+    <div class="stats-banner fade-in">
+      <div class="stat-box">
+        <div class="stat-value" style="color:var(--c-accent);">5</div>
+        <div class="stat-label">핵심 타겟 고교<br>보성·동북·창덕여·방산·오금</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" style="color:var(--c-success);">80%</div>
+        <div class="stat-label">AI 위임 업무 비율<br>초안 생성·데이터 분석</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" style="color:var(--c-accent-2);">1/10</div>
+        <div class="stat-label">단위 리포트 제작 시간<br>기존 대비 (10h → 1-2h)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" style="color:var(--c-warning);">3</div>
+        <div class="stat-label">식별된 데스밸리<br>스케일업 임계점</div>
+      </div>
+    </div>
+
+    <!-- ────────────── SECTION 1: Founder-Market Fit ────────────── -->
+    <section id="founder-fit">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <h2>파운더-마켓 핏 (Founder-Market Fit) 비교 매트릭스</h2>
+          <p class="desc">5개 핵심 역량 축으로 분석한 메가 에듀테크 플랫폼 vs. PS:LAB 하이브리드 체제의 구조적 우위 비교</p>
+        </div>
+      </div>
+
+      <div class="radar-section">
+        <!-- Radar Chart -->
+        <div>
+          <div class="radar-canvas-wrap">
+            <canvas id="radarChart" height="300"></canvas>
+          </div>
+          <div class="radar-legend">
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#3b82f6;"></div>
+              <span>PS:LAB (ISTJ + AI Native)</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#7c3aed;"></div>
+              <span>매스프레소 / 콴다</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:#f59e0b;"></div>
+              <span>오누이 / 설탭</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="card" style="padding:0; overflow:hidden;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>역량 축</th>
+                <th>기존 플랫폼</th>
+                <th>PS:LAB</th>
+                <th>우위</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="axis-tag" style="background:rgba(59,130,246,0.1);color:#60a5fa;">🔬 기술력</div>
+                </td>
+                <td style="font-size:0.82rem;color:var(--c-muted);">대규모 개발팀 의존. 앱 유지보수에 막대한 리소스 소모. Tech Debt 누적.</td>
+                <td style="font-size:0.82rem;">
+                  <strong class="em">AI 노코드 파이프라인</strong><br>
+                  <span style="color:var(--c-muted);font-size:0.76rem;">Claude + NotebookLM + Gemini 생태계</span>
+                </td>
+                <td>
+                  <div class="score-bar-wrap">
+                    <div class="score-bar"><div class="score-fill" data-width="78" style="background:linear-gradient(90deg,#3b82f6,#7c3aed);"></div></div>
+                    <span class="score-label">+78</span>
+                  </div>
+                </td>
+              </tr>
+              <tr class="row-pslab">
+                <td>
+                  <div class="axis-tag" style="background:rgba(16,185,129,0.1);color:#34d399;">💰 자본 효율성</div>
+                </td>
+                <td style="font-size:0.82rem;color:var(--c-muted);">대규모 VC 펀딩 필수. 튜터 CAC + 마케팅 예산 소진. 적자 버티기 게임.</td>
+                <td style="font-size:0.82rem;">
+                  <strong class="em-green">AI 구독료 + 지인 네트워크=0원</strong><br>
+                  <span style="color:var(--c-muted);font-size:0.76rem;">외부 자본 의존 탈피 · 극한의 하이마진</span>
+                </td>
+                <td>
+                  <div class="score-bar-wrap">
+                    <div class="score-bar"><div class="score-fill" data-width="95" style="background:linear-gradient(90deg,#10b981,#059669);"></div></div>
+                    <span class="score-label">+95</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="axis-tag" style="background:rgba(245,158,11,0.1);color:#fbbf24;">📍 로컬 도메인</div>
+                </td>
+                <td style="font-size:0.82rem;color:var(--c-muted);">전국 단위 매스마켓. 학교별 내신 '다크 데이터' 수집 동기 없음. 정보 파편화.</td>
+                <td style="font-size:0.82rem;">
+                  <strong class="em-amber">송파 5개교 갈라파고스 독점</strong><br>
+                  <span style="color:var(--c-muted);font-size:0.76rem;">기출 역추적 · 세특 트렌드 독점 분석</span>
+                </td>
+                <td>
+                  <div class="score-bar-wrap">
+                    <div class="score-bar"><div class="score-fill" data-width="92" style="background:linear-gradient(90deg,#f59e0b,#d97706);"></div></div>
+                    <span class="score-label">+92</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="axis-tag" style="background:rgba(124,58,237,0.1);color:#a78bfa;">🤖 AI 리터러시</div>
+                </td>
+                <td style="font-size:0.82rem;color:var(--c-muted);">조직 사일로 현상으로 도입 속도 지연. 기존 프로세스에 IT만 덧씌우는 구조.</td>
+                <td style="font-size:0.82rem;">
+                  <strong class="em-purple">M3 iPad 기반 실시간 프롬프팅</strong><br>
+                  <span style="color:var(--c-muted);font-size:0.76rem;">의사결정 Zero Latency · 기획-검증 초단축</span>
+                </td>
+                <td>
+                  <div class="score-bar-wrap">
+                    <div class="score-bar"><div class="score-fill" data-width="97" style="background:linear-gradient(90deg,#7c3aed,#6d28d9);"></div></div>
+                    <span class="score-label">+97</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="axis-tag" style="background:rgba(239,68,68,0.1);color:#f87171;">🎓 인적 네트워크</div>
+                </td>
+                <td style="font-size:0.82rem;color:var(--c-muted);">불특정 대학생 튜터 대량 모집. 검증·관리·이탈 방어에 막대한 CS 비용 발생.</td>
+                <td style="font-size:0.82rem;">
+                  <strong class="em-red">서울대·고대·한양대 엘리트 소수 정예</strong><br>
+                  <span style="color:var(--c-muted);font-size:0.76rem;">지인 기반 신뢰 · 라스트마일 품질 초격차</span>
+                </td>
+                <td>
+                  <div class="score-bar-wrap">
+                    <div class="score-bar"><div class="score-fill" data-width="85" style="background:linear-gradient(90deg,#ef4444,#dc2626);"></div></div>
+                    <span class="score-label">+85</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="insight">
+        <span class="insight-icon">💡</span>
+        <span>
+          <strong>핵심 인사이트:</strong> PSLAB의 AI 리터러시(+97)와 자본 효율성(+95)은 업계 최고 수준이며, 이는 기존 에듀테크가 수십억 투자를 통해 구축한 시스템을 
+          <strong class="em">AI 구독료 월 몇만 원</strong>으로 대체하는 와해적 원가 구조를 의미합니다. 반면 
+          <strong class="em-amber">로컬 도메인 지식은 스케일업 시 해당 지역 재구축 비용이 발생</strong>한다는 점이 핵심 관리 포인트입니다.
+        </span>
+      </div>
+    </section>
+
+    <!-- ────────────── SECTION 2: GTM Roadmap ────────────── -->
+    <section id="gtm">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <h2>하이퍼 로컬 GTM 전략 로드맵</h2>
+          <p class="desc">대치동 정면 돌파 대신 송파구 5개교 갈라파고스를 독점 후 SaaS로 스케일업하는 4단계 확장 시나리오</p>
+        </div>
+      </div>
+
+      <!-- Mermaid Gantt -->
+      <div class="mermaid-wrap">
+        <div class="mermaid">
+gantt
+    title PS:LAB 하이퍼 로컬 장악 → SaaS 스케일업 4단계 시나리오
+    dateFormat YYYY-MM
+    axisFormat %Y년 %m월
+
+    section 🎯 Phase 1 침투
+    다크 데이터 수집 (5개교 기출 DB 구축)          :active, p1a, 2026-01, 2026-03
+    NotebookLM 프롬프트 파이프라인 구축            :p1b, 2026-02, 2026-04
+
+    section 🔥 Phase 2 장악
+    선구자 학생 확보 및 레퍼런스 성과 창출           :active, p2a, 2026-03, 2026-05
+    학부모 FOMO 자극 · 카카오 커뮤니티 바이럴       :p2b, 2026-04, 2026-07
+    송파 5개교 최상위권 30명 확보                  :p2c, 2026-05, 2026-08
+
+    section ⚡ Phase 3 SaaS 전환 준비
+    로컬 데이터 정형화 DB 설계                     :crit, p3a, 2026-07, 2026-10
+    자동화 구독 보고서 프로토타입 개발              :crit, p3b, 2026-09, 2027-01
+
+    section 🚀 Phase 4 스케일업
+    강동구 · 강남구 인접 학군 복제 침투             :p4a, 2027-01, 2027-06
+    B2C SaaS 구독형 서비스 정식 론칭               :p4b, 2027-04, 2027-09
+        </div>
+      </div>
+
+      <!-- Phase Cards -->
+      <div class="phase-cards">
+        <div class="phase-card">
+          <div class="phase-badge" style="background:linear-gradient(90deg,#3b82f6,#2563eb);"></div>
+          <div class="phase-num">PHASE 01 · 2026 Q1</div>
+          <div class="phase-title">🎯 침투 (Penetration)</div>
+          <ul class="phase-items">
+            <li>5개교 기출 3개년 DB 수집</li>
+            <li>NotebookLM 학교별 모델 구축</li>
+            <li>컨설팅 파이프라인 초안 완성</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <div class="phase-badge" style="background:linear-gradient(90deg,#7c3aed,#6d28d9);"></div>
+          <div class="phase-num">PHASE 02 · 2026 Q2</div>
+          <div class="phase-title">🔥 장악 (Domination)</div>
+          <ul class="phase-items">
+            <li>레퍼런스 성과 사례 생성</li>
+            <li>학부모 FOMO 바이럴 점화</li>
+            <li>최상위권 30명 고객 확보</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <div class="phase-badge" style="background:linear-gradient(90deg,#ef4444,#dc2626);"></div>
+          <div class="phase-num">PHASE 03 · 2026 Q3-Q4</div>
+          <div class="phase-title">⚡ SaaS 전환 (Pivot)</div>
+          <ul class="phase-items">
+            <li>로컬 데이터 DB 정형화</li>
+            <li>자동 리포트 엔진 개발</li>
+            <li>구독형 프로토타입 베타</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <div class="phase-badge" style="background:linear-gradient(90deg,#10b981,#059669);"></div>
+          <div class="phase-num">PHASE 04 · 2027</div>
+          <div class="phase-title">🚀 스케일업 (Scale-up)</div>
+          <ul class="phase-items">
+            <li>강동·강남·목동 학군 복제</li>
+            <li>B2C SaaS 정식 론칭</li>
+            <li>인간 개입 최소화 달성</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="insight" style="margin-top:1.5rem;">
+        <span class="insight-icon">⚠️</span>
+        <span>
+          <strong>로컬 트랩(Local Trap) 경고:</strong> 강남엄마 사례처럼 로컬에서의 압도적 성공이 타 학군 복제 시 
+          <strong class="em-amber">지역별 재구축 비용(학교별 다크 데이터 재수집)</strong>이 반복 발생합니다. 
+          Phase 3의 <strong class="em">DB 정형화 및 자동화</strong>가 이 병목을 해소하는 핵심 타이밍입니다.
+        </span>
+      </div>
+    </section>
+
+    <!-- ────────────── SECTION 3: Ops Efficiency ────────────── -->
+    <section id="ops">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <h2>오퍼레이션 효율성 비교 (AI vs Human-Heavy)</h2>
+          <p class="desc">지식 노동의 원가 구조를 AI로 파괴한 하이브리드 모델의 단위 경제학 (Unit Economics) 분석</p>
+        </div>
+      </div>
+
+      <div class="ops-grid">
+        <!-- Human-Heavy Column -->
+        <div class="ops-column" style="border-color:rgba(239,68,68,0.3);">
+          <div class="ops-column-header">
+            <div class="ops-icon" style="background:rgba(239,68,68,0.1);">🏭</div>
+            <div>
+              <div class="ops-column-title" style="color:#f87171;">기존 Human-Heavy 플랫폼</div>
+              <div class="ops-column-sub">설탭 / 매스프레소 / 대치동 컨설팅</div>
+            </div>
+          </div>
+          <div class="metric-row"><span class="metric-label">튜터 획득 비용 (CAC)</span><span class="metric-value bad">HIGH ↑</span></div>
+          <div class="metric-row"><span class="metric-label">리포트 1건 제작 시간</span><span class="metric-value bad">10~20h</span></div>
+          <div class="metric-row"><span class="metric-label">멘토 1인 월 수용 학생</span><span class="metric-value bad">3~5명</span></div>
+          <div class="metric-row"><span class="metric-label">의사결정 사이클</span><span class="metric-value bad">수일~수주</span></div>
+          <div class="metric-row"><span class="metric-label">서비스 원가 (COGS)</span><span class="metric-value bad">인건비 직결</span></div>
+          <div class="metric-row"><span class="metric-label">플랫폼 그로스 마진</span><span class="metric-value bad">20~35%</span></div>
+          <div class="metric-row"><span class="metric-label">튜터 이탈 리스크</span><span class="metric-value bad">상시 존재</span></div>
+          <div class="metric-row"><span class="metric-label">스케일링 비용 구조</span><span class="metric-value bad">선형 증가</span></div>
+        </div>
+
+        <!-- PS:LAB Column -->
+        <div class="ops-column" style="border-color:rgba(16,185,129,0.3);">
+          <div class="ops-column-header">
+            <div class="ops-icon" style="background:rgba(16,185,129,0.1);">⚡</div>
+            <div>
+              <div class="ops-column-title" style="color:#34d399;">PS:LAB AI + 지인 하이브리드</div>
+              <div class="ops-column-sub">M3 iPad Air + Claude + NotebookLM</div>
+            </div>
+          </div>
+          <div class="metric-row"><span class="metric-label">튜터 획득 비용 (CAC)</span><span class="metric-value good">ZERO ✓</span></div>
+          <div class="metric-row"><span class="metric-label">리포트 1건 제작 시간</span><span class="metric-value good">1~2h</span></div>
+          <div class="metric-row"><span class="metric-label">멘토 1인 월 수용 학생</span><span class="metric-value good">15~20명+</span></div>
+          <div class="metric-row"><span class="metric-label">의사결정 사이클</span><span class="metric-value good">분(Min) 단위</span></div>
+          <div class="metric-row"><span class="metric-label">서비스 원가 (COGS)</span><span class="metric-value good">AI 구독료 수렴</span></div>
+          <div class="metric-row"><span class="metric-label">플랫폼 그로스 마진</span><span class="metric-value good">70~85%↑</span></div>
+          <div class="metric-row"><span class="metric-label">튜터 이탈 리스크</span><span class="metric-value good">지인 신뢰 방어</span></div>
+          <div class="metric-row"><span class="metric-label">스케일링 비용 구조</span><span class="metric-value good">준-무한 확장</span></div>
+        </div>
+      </div>
+
+      <!-- Bar Chart for Capacity Comparison -->
+      <div class="bar-chart-section">
+        <h3 style="font-size:1rem; margin-bottom:1.5rem; color:var(--c-text);">멘토 1인당 월간 처리 학생 수 비교 (Capacity)</h3>
+        <canvas id="barChart" height="200"></canvas>
+      </div>
+
+      <div class="insight" style="margin-top:1.5rem;">
+        <span class="insight-icon">📊</span>
+        <span>
+          <strong>원가 우위의 본질:</strong> 기존 플랫폼이 5천만 원 인건비와 한 달을 투입해 만드는 컨설팅 성과를, 
+          PSLAB은 <strong class="em">월 AI 구독료 몇만 원 + 수일</strong>만에 동등 이상의 품질로 구현합니다. 
+          이는 단순 효율 개선이 아닌 <strong class="em-green">지식 서비스업에 SaaS의 재무 구조를 이식하는 와해적 혁신</strong>입니다.
+        </span>
+      </div>
+    </section>
+
+    <!-- ────────────── SECTION 4: Risk Matrix ────────────── -->
+    <section id="risk">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <h2>데스밸리 리스크 대응 매트릭스</h2>
+          <p class="desc">딥 리서치에서 도출된 3대 Blind Spot — 발생 가능성·임팩트 매핑 및 구체적 방어 논리</p>
+        </div>
+      </div>
+
+      <div class="risk-matrix-wrap">
+        <!-- Risk Plot -->
+        <div class="risk-plot">
+          <h3 style="font-size:0.9rem; color:var(--c-muted); margin-bottom:1.25rem; letter-spacing:0.05em; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">RISK MAP — 발생 가능성 × 임팩트</h3>
+          <canvas id="riskChart" height="320"></canvas>
+          <div style="margin-top:1rem; display:flex; gap:1rem; flex-wrap:wrap;">
+            <div class="legend-item"><div class="legend-dot" style="background:#ef4444;"></div><span style="font-size:0.76rem;">R1 — 지인 네트워크 고갈 / QA 붕괴</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;"></div><span style="font-size:0.76rem;">R2 — 에이전시 안주 / SaaS 캐즘</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#7c3aed;"></div><span style="font-size:0.76rem;">R3 — ISTJ 마이크로매니지먼트 번아웃</span></div>
+          </div>
+        </div>
+
+        <!-- Risk Cards -->
+        <div class="risk-cards">
+          <!-- Risk 1 -->
+          <div class="risk-card">
+            <div class="risk-card-stripe" style="background:var(--c-danger);"></div>
+            <div class="risk-card-top">
+              <div>
+                <div class="risk-label">DEATH VALLEY #01 — HIGH IMPACT · HIGH PROBABILITY</div>
+                <div class="risk-title">지인 네트워크 자연 고갈 &amp; QA 통제 붕괴</div>
+              </div>
+              <span class="severity-pill" style="background:rgba(239,68,68,0.15); color:#f87171; border:1px solid rgba(239,68,68,0.3);">CRITICAL</span>
+            </div>
+            <div class="risk-desc">
+              대학교 2~3학년 진입 시 명문대 멘토의 자연 이탈(전공 몰입·군 입대·교환학생). 외부 튜터 도입 시 창업자 특유의 AI 프롬프팅 역량이 이식되지 않아 <strong style="color:var(--c-text);">서비스 품질이 급격히 희석</strong>되어 송파구 내 브랜드 평판 단기 붕괴 위험.
+            </div>
+            <div class="risk-defense">
+              <div class="risk-defense-label">🛡️ 방어 전략</div>
+              <div class="risk-defense-text">
+                <strong style="color:var(--c-success);">지금 당장:</strong> 모든 컨설팅 로직을 '블라인드 프롬프트 템플릿 시스템'으로 문서화. 지인의 감(Sense)이 아닌 <strong style="color:var(--c-text);">누구나 따라할 수 있는 표준 SOPs</strong>로 치환. 중앙화된 QA 체크리스트(Balanced Scorecard 기반) 구축으로 외부 인력 결과물을 즉각 검수 가능한 인프라를 Phase 2 이전에 선행 완성.
+              </div>
+            </div>
+          </div>
+
+          <!-- Risk 2 -->
+          <div class="risk-card">
+            <div class="risk-card-stripe" style="background:var(--c-warning);"></div>
+            <div class="risk-card-top">
+              <div>
+                <div class="risk-label">DEATH VALLEY #02 — HIGH IMPACT · MEDIUM PROBABILITY</div>
+                <div class="risk-title">달콤한 현금 흐름 안주 &amp; SaaS 전환 기회 상실</div>
+              </div>
+              <span class="severity-pill" style="background:rgba(245,158,11,0.15); color:#fbbf24; border:1px solid rgba(245,158,11,0.3);">HIGH</span>
+            </div>
+            <div class="risk-desc">
+              송파구 5개교에서 안정적 컨설팅 매출이 발생하는 시점의 '재무적 달콤함'에 취해 소프트웨어 자동화 개발 타이밍을 놓치는 리스크. 이 경우 <strong style="color:var(--c-text);">확장이 멈춘 고수익 동네 학원</strong>으로 영구 고착化 (Local Trap).
+            </div>
+            <div class="risk-defense">
+              <div class="risk-defense-label">🛡️ 방어 전략</div>
+              <div class="risk-defense-text">
+                <strong style="color:var(--c-success);">Phase 2 종료 시점부터:</strong> 로컬 컨설팅 현금 잉여의 <strong style="color:var(--c-text);">최소 30%를 기술 자본으로 즉시 환원</strong>. "학생이 성적 입력 → AI가 자동 맞춤 리포트 송출"하는 구독형 엔진을 컨설팅 사업 병렬로 구축. 오프라인 의존도를 분기별 KPI로 측정하여 Phase 3에서 강제 전환 트리거를 설정.
+              </div>
+            </div>
+          </div>
+
+          <!-- Risk 3 -->
+          <div class="risk-card">
+            <div class="risk-card-stripe" style="background:var(--c-accent-2);"></div>
+            <div class="risk-card-top">
+              <div>
+                <div class="risk-label">DEATH VALLEY #03 — MEDIUM IMPACT · HIGH PROBABILITY</div>
+                <div class="risk-title">ISTJ 마이크로매니지먼트 &amp; 파운더 번아웃</div>
+              </div>
+              <span class="severity-pill" style="background:rgba(124,58,237,0.15); color:#a78bfa; border:1px solid rgba(124,58,237,0.3);">MEDIUM</span>
+            </div>
+            <div class="risk-desc">
+              ISTJ 성향의 높은 기준(High Standard)이 스케일업 시 <strong style="color:var(--c-text);">창업자 본인이 모든 의사결정의 게이트키퍼</strong>가 되는 병목을 유발. 창업자의 뇌 처리 용량이 비즈니스 성장 상한선이 되어버리는 역설적 상황.
+            </div>
+            <div class="risk-defense">
+              <div class="risk-defense-label">🛡️ 방어 전략</div>
+              <div class="risk-defense-text">
+                <strong style="color:var(--c-success);">마인드셋 전환:</strong> <strong style="color:var(--c-text);">"80점 결과물의 과감한 위임"</strong> 원칙 도입. 팀 성과를 정량적 KPI(BSC)로 측정하여 감에 의한 재검토를 구조적으로 차단. 창업자는 실무 담당자에서 시스템 설계자로 역할을 전환하고, 완벽하지 않은 산출물을 용인할 수 있는 경영자 마인드셋을 Phase 3 전에 반드시 체화.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Footer -->
+    <footer>
+      <span>PS:LAB STRATEGY INTELLIGENCE · DEEP RESEARCH BASIS · 2026</span>
+      <span>CONFIDENTIAL — INTERNAL USE ONLY</span>
+    </footer>
+
+  </div><!-- /report-wrap -->
+
+  <script>
+    // ─── Progress Bar ───
+    const bar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      bar.style.width = Math.min(scrolled, 100) + '%';
+    });
+
+    // ─── Animate Score Bars on Scroll ───
+    const scoreObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.score-fill').forEach(fill => {
+            const w = fill.dataset.width;
+            fill.style.width = w + '%';
+          });
+          scoreObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.data-table').forEach(t => scoreObserver.observe(t));
+
+    // ─── Radar Chart ───
+    const radarCtx = document.getElementById('radarChart').getContext('2d');
+    new Chart(radarCtx, {
+      type: 'radar',
+      data: {
+        labels: ['기술력', '자본 효율성', '로컬 도메인 지식', 'AI 리터러시', '인적 네트워크'],
+        datasets: [
+          {
+            label: 'PS:LAB',
+            data: [78, 95, 92, 97, 85],
+            backgroundColor: 'rgba(59,130,246,0.15)',
+            borderColor: '#3b82f6',
+            borderWidth: 2,
+            pointBackgroundColor: '#3b82f6',
+            pointRadius: 4,
+          },
+          {
+            label: '매스프레소/콴다',
+            data: [88, 45, 35, 42, 55],
+            backgroundColor: 'rgba(124,58,237,0.1)',
+            borderColor: '#7c3aed',
+            borderWidth: 2,
+            pointBackgroundColor: '#7c3aed',
+            pointRadius: 4,
+          },
+          {
+            label: '오누이/설탭',
+            data: [72, 38, 40, 38, 70],
+            backgroundColor: 'rgba(245,158,11,0.08)',
+            borderColor: '#f59e0b',
+            borderWidth: 2,
+            pointBackgroundColor: '#f59e0b',
+            pointRadius: 4,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: 'rgba(15,23,42,0.95)',
+            titleColor: '#e2e8f0',
+            bodyColor: '#94a3b8',
+            borderColor: 'rgba(59,130,246,0.2)',
+            borderWidth: 1,
+          }
+        },
+        scales: {
+          r: {
+            min: 0,
+            max: 100,
+            ticks: {
+              stepSize: 25,
+              color: '#475569',
+              backdropColor: 'transparent',
+              font: { size: 10, family: "'JetBrains Mono', monospace" }
+            },
+            grid: { color: 'rgba(30,58,95,0.6)' },
+            angleLines: { color: 'rgba(30,58,95,0.6)' },
+            pointLabels: {
+              color: '#94a3b8',
+              font: { size: 11, family: "'Noto Sans KR', sans-serif" }
+            }
+          }
+        }
+      }
+    });
+
+    // ─── Bar Chart ───
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: ['대치동 오프라인 컨설팅', '기존 과외 매칭 플랫폼\n(설탭·숨고 등)', 'PS:LAB\n(AI + 지인 하이브리드)'],
+        datasets: [
+          {
+            label: '멘토 1인 월 수용 학생 수',
+            data: [3, 5, 18],
+            backgroundColor: [
+              'rgba(239,68,68,0.3)',
+              'rgba(245,158,11,0.3)',
+              'rgba(16,185,129,0.35)',
+            ],
+            borderColor: [
+              '#ef4444',
+              '#f59e0b',
+              '#10b981',
+            ],
+            borderWidth: 2,
+            borderRadius: 8,
+            borderSkipped: false,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        indexAxis: 'y',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => `  ${ctx.raw}명 / 월`,
+            },
+            backgroundColor: 'rgba(15,23,42,0.95)',
+            titleColor: '#e2e8f0',
+            bodyColor: '#94a3b8',
+            borderColor: 'rgba(59,130,246,0.2)',
+            borderWidth: 1,
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(30,58,95,0.4)' },
+            ticks: { color: '#64748b', font: { family: "'JetBrains Mono', monospace", size: 11 } },
+            max: 22,
+          },
+          y: {
+            grid: { display: false },
+            ticks: { color: '#94a3b8', font: { family: "'Noto Sans KR', sans-serif", size: 12 } },
+          }
+        }
+      }
+    });
+
+    // ─── Risk Scatter Chart ───
+    const riskCtx = document.getElementById('riskChart').getContext('2d');
+    new Chart(riskCtx, {
+      type: 'scatter',
+      data: {
+        datasets: [
+          {
+            label: 'R1 — 지인 네트워크 고갈',
+            data: [{ x: 82, y: 93 }],
+            backgroundColor: 'rgba(239,68,68,0.85)',
+            pointRadius: 22,
+            pointHoverRadius: 26,
+          },
+          {
+            label: 'R2 — 에이전시 안주 / SaaS 캐즘',
+            data: [{ x: 55, y: 90 }],
+            backgroundColor: 'rgba(245,158,11,0.85)',
+            pointRadius: 20,
+            pointHoverRadius: 24,
+          },
+          {
+            label: 'R3 — ISTJ 마이크로매니지먼트',
+            data: [{ x: 78, y: 60 }],
+            backgroundColor: 'rgba(124,58,237,0.85)',
+            pointRadius: 16,
+            pointHoverRadius: 20,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                const labels = ['R1 — 지인 네트워크 고갈', 'R2 — 에이전시 안주', 'R3 — ISTJ 마이크로매니지먼트'];
+                return `${labels[ctx.datasetIndex]}  (가능성: ${ctx.raw.x}, 임팩트: ${ctx.raw.y})`;
+              }
+            },
+            backgroundColor: 'rgba(15,23,42,0.95)',
+            titleColor: '#e2e8f0',
+            bodyColor: '#94a3b8',
+            borderColor: 'rgba(59,130,246,0.2)',
+            borderWidth: 1,
+          }
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 100,
+            title: {
+              display: true,
+              text: '발생 가능성 (Probability →)',
+              color: '#64748b',
+              font: { size: 11, family: "'JetBrains Mono', monospace" }
+            },
+            grid: { color: 'rgba(30,58,95,0.5)' },
+            ticks: { color: '#475569', font: { family: "'JetBrains Mono', monospace", size: 10 } }
+          },
+          y: {
+            min: 0,
+            max: 100,
+            title: {
+              display: true,
+              text: '임팩트 크기 (Impact →)',
+              color: '#64748b',
+              font: { size: 11, family: "'JetBrains Mono', monospace" }
+            },
+            grid: { color: 'rgba(30,58,95,0.5)' },
+            ticks: { color: '#475569', font: { family: "'JetBrains Mono', monospace", size: 10 } }
+          }
+        },
+        layout: {
+          padding: { top: 10, right: 10 }
+        }
+      },
+      plugins: [{
+        id: 'riskLabels',
+        afterDatasetsDraw(chart) {
+          const ctx = chart.ctx;
+          const labels = ['R1', 'R2', 'R3'];
+          chart.data.datasets.forEach((ds, i) => {
+            const meta = chart.getDatasetMeta(i);
+            meta.data.forEach((pt) => {
+              ctx.save();
+              ctx.fillStyle = '#fff';
+              ctx.font = "bold 11px 'JetBrains Mono', monospace";
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(labels[i], pt.x, pt.y);
+              ctx.restore();
+            });
+          });
+        }
+      }]
+    });
+
+    // ─── Fade-in on Scroll ───
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.05 });
+
+    document.querySelectorAll('section').forEach(sec => {
+      sec.style.opacity = '0';
+      sec.style.transform = 'translateY(24px)';
+      sec.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+      fadeObserver.observe(sec);
+    });
+  </script>
+</body>
+</html>
